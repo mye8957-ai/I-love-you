@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的心意</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0, #fbc2eb, #a6c1ee);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        input {
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            width: 80%;
+            max-width: 400px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            outline: none;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.25);
+            border: 2px solid white;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            backdrop-filter: blur(5px);
+        }
+        
+        button:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            margin: 30px 0;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s ease forwards;
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .heart-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto;
+            display: none;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ff4d79;
+            transform: rotate(45deg);
+            animation: heartbeat 1.2s infinite;
+            box-shadow: 0 0 20px rgba(255, 77, 121, 0.7);
+        }
+        
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #ff4d79;
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -50%;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -50%;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: rotate(45deg) scale(1); }
+            5% { transform: rotate(45deg) scale(1.1); }
+            10% { transform: rotate(45deg) scale(1); }
+            15% { transform: rotate(45deg) scale(1.2); }
+            50% { transform: rotate(45deg) scale(1); }
+            100% { transform: rotate(45deg) scale(1); }
+        }
+        
+        .love-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            width: 90%;
+            z-index: 5;
+            font-weight: bold;
+            line-height: 1.3;
+            /* 添加渐变文字效果 */
+            background: linear-gradient(45deg, #FADADD, #D8BFD8, #FFB347);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+        
+        .continue-btn {
+            display: none;
+            margin-top: 30px;
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0.5;
+            }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .fade-out {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .final-message {
+            margin-top: 30px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            opacity: 0;
+            animation: fadeIn 2s ease forwards;
+            animation-delay: 1s;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container" id="inputContainer">
+        <h1>输入她的名字</h1>
+        <input type="text" id="nameInput" placeholder="请输入她的名字">
+        <button id="confirmBtn">确定</button>
+    </div>
+    
+    <div class="container hidden" id="messageContainer">
+        <div class="message" id="romanticMessage">
+            遇见你之前，我的世界是安静的。你的笑声像光，照了进来。我们并肩走着，手不经意碰到一起，便再没有分开。此刻，风也温柔
+        </div>
+        <button class="continue-btn" id="continueBtn">继续</button>
+    </div>
+    
+    <div class="container hidden" id="heartContainer">
+        <div class="heart-container">
+            <div class="heart"></div>
+            <div class="love-text" id="loveText"></div>
+        </div>
+        <div class="final-message" id="finalMessage"></div>
+    </div>
+
+    <script>
+        // 创建粒子效果
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 8}s`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // 将中文名转换为拼音
+        function toPinyin(name) {
+            // 这是一个简化的拼音转换，实际应用中可能需要更完整的转换库
+            const pinyinMap = {
+                '李': 'Li', '王': 'Wang', '张': 'Zhang', '刘': 'Liu', '陈': 'Chen',
+                '杨': 'Yang', '赵': 'Zhao', '黄': 'Huang', '周': 'Zhou', '吴': 'Wu',
+                '徐': 'Xu', '孙': 'Sun', '胡': 'Hu', '朱': 'Zhu', '高': 'Gao',
+                '林': 'Lin', '何': 'He', '郭': 'Guo', '马': 'Ma', '罗': 'Luo',
+                '梁': 'Liang', '宋': 'Song', '郑': 'Zheng', '谢': 'Xie', '韩': 'Han',
+                '唐': 'Tang', '冯': 'Feng', '于': 'Yu', '董': 'Dong', '萧': 'Xiao',
+                '程': 'Cheng', '曹': 'Cao', '袁': 'Yuan', '邓': 'Deng', '许': 'Xu',
+                '傅': 'Fu', '沈': 'Shen', '曾': 'Zeng', '彭': 'Peng', '吕': 'Lv',
+                '苏': 'Su', '卢': 'Lu', '蒋': 'Jiang', '蔡': 'Cai', '贾': 'Jia',
+                '丁': 'Ding', '魏': 'Wei', '薛': 'Xue', '叶': 'Ye', '阎': 'Yan',
+                '余': 'Yu', '潘': 'Pan', '杜': 'Du', '戴': 'Dai', '夏': 'Xia',
+                '钟': 'Zhong', '汪': 'Wang', '田': 'Tian', '任': 'Ren', '姜': 'Jiang',
+                '范': 'Fan', '方': 'Fang', '石': 'Shi', '姚': 'Yao', '谭': 'Tan',
+                '廖': 'Liao', '邹': 'Zou', '熊': 'Xiong', '金': 'Jin', '陆': 'Lu',
+                '郝': 'Hao', '孔': 'Kong', '白': 'Bai', '崔': 'Cui', '康': 'Kang',
+                '毛': 'Mao', '邱': 'Qiu', '秦': 'Qin', '江': 'Jiang', '史': 'Shi',
+                '顾': 'Gu', '侯': 'Hou', '邵': 'Shao', '孟': 'Meng', '龙': 'Long',
+                '万': 'Wan', '段': 'Duan', '雷': 'Lei', '钱': 'Qian', '汤': 'Tang',
+                '尹': 'Yin', '黎': 'Li', '易': 'Yi', '常': 'Chang', '武': 'Wu',
+                '乔': 'Qiao', '贺': 'He', '赖': 'Lai', '龚': 'Gong', '文': 'Wen'
+            };
+            
+            let pinyin = '';
+            for (let i = 0; i < name.length; i++) {
+                const char = name[i];
+                pinyin += pinyinMap[char] || char;
+            }
+            
+            return pinyin;
+        }
+        
+        // 随机选择表白文字
+        function getRandomLoveMessage(name, pinyinName) {
+            const messages = [
+                `我爱你 ${name}`,
+                `I love you ${pinyinName}`,
+                `I like you ${pinyinName}`,
+                `我喜欢你 ${name}`
+            ];
+            
+            return messages[Math.floor(Math.random() * messages.length)];
+        }
+        
+        // 页面初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            const nameInput = document.getElementById('nameInput');
+            const confirmBtn = document.getElementById('confirmBtn');
+            const continueBtn = document.getElementById('continueBtn');
+            const inputContainer = document.getElementById('inputContainer');
+            const messageContainer = document.getElementById('messageContainer');
+            const heartContainer = document.getElementById('heartContainer');
+            const loveText = document.getElementById('loveText');
+            const finalMessage = document.getElementById('finalMessage');
+            
+            // 确认按钮点击事件
+            confirmBtn.addEventListener('click', function() {
+                const name = nameInput.value.trim();
+                if (name === '') {
+                    alert('请输入她的名字');
+                    return;
+                }
+                
+                // 淡出输入界面
+                inputContainer.classList.add('fade-out');
+                
+                // 显示消息界面
+                setTimeout(function() {
+                    inputContainer.classList.add('hidden');
+                    messageContainer.classList.remove('hidden');
+                    
+                    // 3秒后显示继续按钮
+                    setTimeout(function() {
+                        continueBtn.style.display = 'block';
+                    }, 3000);
+                }, 1000);
+            });
+            
+            // 继续按钮点击事件
+            continueBtn.addEventListener('click', function() {
+                const name = nameInput.value.trim();
+                const pinyinName = toPinyin(name);
+                
+                // 淡出消息界面
+                messageContainer.classList.add('fade-out');
+                
+                // 显示爱心界面
+                setTimeout(function() {
+                    messageContainer.classList.add('hidden');
+                    heartContainer.classList.remove('hidden');
+                    
+                    // 显示爱心
+                    const heartContainerElement = document.querySelector('.heart-container');
+                    heartContainerElement.style.display = 'block';
+                    
+                    // 设置表白文字
+                    const loveMessage = getRandomLoveMessage(name, pinyinName);
+                    loveText.textContent = loveMessage;
+                    
+                    // 添加额外的浪漫文字
+                    finalMessage.textContent = `亲爱的${name}，你是我生命中最美的意外，愿我们的故事永远继续...`;
+                }, 1000);
+            });
+            
+            // 按Enter键触发确认按钮
+            nameInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    confirmBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
